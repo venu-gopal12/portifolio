@@ -1,4 +1,4 @@
-import { Code, Database, Cloud, Wrench, GitBranch, Layout } from 'lucide-react';
+import { Code, Database, Cloud, Wrench, Brain, Layout } from 'lucide-react';
 
 export default function Skills() {
   const skillCategories = [
@@ -27,8 +27,20 @@ export default function Skills() {
       "REST APIs",
       "Socket.io",
       "MongoDB",
+      "PostgreSQL",
       "MySQL",
       "JWT Authentication",
+    ],
+  },
+  {
+    icon: Brain,
+    title: "AI & Machine Learning",
+    skills: [
+      "LangChain",
+      "Groq LLM",
+      "FAISS",
+      "NLP Basics",
+      "Streamlit",
     ],
   },
   {
@@ -44,23 +56,13 @@ export default function Skills() {
   },
   {
     icon: Wrench,
-    title: "Tools",
+    title: "Tools & Others",
     skills: [
-      "Git",
-      "GitHub",
+      "Git & GitHub",
       "Postman",
       "Swagger",
       "Vite",
-    ],
-  },
-  {
-    icon: GitBranch,
-    title: "Core Practices",
-    skills: [
-      "Data Structures & Algorithms",
-      "Object-Oriented Programming",
-      "Clean Code",
-      "System Design Basics",
+      "Monaco Editor",
     ],
   },
 ];
