@@ -33,7 +33,7 @@ export default function Footer() {
                 <Linkedin className="w-6 h-6" />
               </a>
               <a
-                href="mailto:venugopalreddy.b22@iiits.in"
+                href="mailto:beereddyvenugopalreddy2@gmail.com"
                 className="text-slate-400 hover:text-emerald-400 transition-colors"
               >
                 <Mail className="w-6 h-6" />

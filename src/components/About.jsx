@@ -80,24 +80,7 @@ export default function About() {
             </div>
           </div>
 
-          {/* Highlights */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={index}
-                  className="bg-white rounded-xl p-6 shadow-md border border-slate-200 hover:shadow-xl hover:border-emerald-300 transition-all"
-                >
-                  <Icon className="w-10 h-10 text-emerald-500 mb-4" />
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-600">{item.description}</p>
-                </div>
-              );
-            })}
-          </div>
+         
         </div>
       </div>
     </section>

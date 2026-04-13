@@ -69,7 +69,7 @@ export default function Hero() {
               <Linkedin className="w-6 h-6" />
             </a>
             <a
-  href={`https://mail.google.com/mail/?view=cm&fs=1&to=venugopalreddy.b22@iiits.in&su=Portfolio Contact&body=Hi Venu,%0D%0A%0D%0AI came across your portfolio and would like to connect.`}
+  href={`https://mail.google.com/mail/?view=cm&fs=1&to=beereddyvenugopalreddy2@gmail.com&su=Portfolio Contact&body=Hi Venu,%0D%0A%0D%0AI came across your portfolio and would like to connect.`}
   target="_blank"
   rel="noopener noreferrer"
   className="text-slate-400 hover:text-emerald-400 transition-colors"

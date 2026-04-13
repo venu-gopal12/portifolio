@@ -12,7 +12,7 @@ export default function Contact() {
     e.preventDefault();
 
     // Simple mailto fallback (no backend needed)
-    window.location.href = `mailto:venugopalreddy.b22@iiits.in?subject=Portfolio Contact from ${formData.name}&body=${formData.message}%0D%0A%0D%0AFrom: ${formData.email}`;
+    window.location.href = `mailto:beereddyvenugopalreddy2@gmail.com?subject=Portfolio Contact from ${formData.name}&body=${formData.message}%0D%0A%0D%0AFrom: ${formData.email}`;
   };
 
   return (
@@ -49,12 +49,12 @@ export default function Contact() {
                       Email
                     </h4>
                     <a
-  href={`https://mail.google.com/mail/?view=cm&fs=1&to=venugopalreddy.b22@iiits.in&su=Portfolio Contact&body=Hi Venu,%0D%0A%0D%0AI came across your portfolio and would like to connect.`}
+  href={`https://mail.google.com/mail/?view=cm&fs=1&to=beereddyvenugopalreddy2@gmail.com&su=Portfolio Contact&body=Hi Venu,%0D%0A%0D%0AI came across your portfolio and would like to connect.`}
   target="_blank"
   rel="noopener noreferrer"
   className="text-slate-400 hover:text-emerald-400 transition-colors"
 >
-  venugopalreddy.b22@iiits.in
+  beereddyvenugopalreddy2@gmail.com
 </a>
 
                   </div>
