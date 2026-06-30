@@ -1,72 +1,109 @@
 import { Mail, MapPin, Send } from "lucide-react";
 import { useState } from "react";
 
+const initialFormData = {
+  name: "",
+  email: "",
+  message: "",
+};
+
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState(initialFormData);
+  const [submitState, setSubmitState] = useState("idle");
+  const [statusMessage, setStatusMessage] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((current) => ({ ...current, [name]: value }));
+  };
 
-    // Simple mailto fallback (no backend needed)
-    window.location.href = `mailto:beereddyvenugopalreddy2@gmail.com?subject=Portfolio Contact from ${formData.name}&body=${formData.message}%0D%0A%0D%0AFrom: ${formData.email}`;
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+
+    if (!endpoint) {
+      setSubmitState("error");
+      setStatusMessage(
+        "The contact form is not configured yet. Please email me directly.",
+      );
+      return;
+    }
+
+    setSubmitState("submitting");
+    setStatusMessage("");
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          ...formData,
+          _subject: `Portfolio contact from ${formData.name}`,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Form submission failed");
+      }
+
+      setFormData(initialFormData);
+      setSubmitState("success");
+      setStatusMessage("Thanks! Your message has been sent successfully.");
+    } catch {
+      setSubmitState("error");
+      setStatusMessage(
+        "I could not send your message. Please try again or email me directly.",
+      );
+    }
   };
 
   return (
-    <section id="contact" className="py-24 bg-white">
+    <section id="contact" className="scroll-mt-16 bg-white py-24">
       <div className="container mx-auto px-6">
-        <div className="max-w-5xl mx-auto">
-          {/* Heading */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+        <div className="mx-auto max-w-5xl">
+          <div className="mb-16 text-center">
+            <h2 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">
               Get In Touch
             </h2>
-            <div className="w-20 h-1 bg-emerald-500 mx-auto mb-6"></div>
-            <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-              Have a project, internship opportunity, or collaboration in mind?
+            <div className="mx-auto mb-6 h-1 w-20 bg-emerald-500"></div>
+            <p className="mx-auto max-w-2xl text-lg text-slate-600">
+              Have a full-time opportunity, project, or collaboration in mind?
               Feel free to reach out.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Info */}
+          <div className="grid gap-12 md:grid-cols-2">
             <div>
-              <h3 className="text-2xl font-bold text-slate-900 mb-6">
+              <h3 className="mb-6 text-2xl font-bold text-slate-900">
                 Contact Information
               </h3>
 
-              <div className="space-y-6 mb-8">
-                {/* Email */}
+              <div className="mb-8 space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
-                    <Mail className="w-6 h-6 text-emerald-600" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-100">
+                    <Mail className="h-6 w-6 text-emerald-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900 mb-1">
-                      Email
-                    </h4>
+                    <h4 className="mb-1 font-semibold text-slate-900">Email</h4>
                     <a
-  href={`https://mail.google.com/mail/?view=cm&fs=1&to=beereddyvenugopalreddy2@gmail.com&su=Portfolio Contact&body=Hi Venu,%0D%0A%0D%0AI came across your portfolio and would like to connect.`}
-  target="_blank"
-  rel="noopener noreferrer"
-  className="text-slate-400 hover:text-emerald-400 transition-colors"
->
-  beereddyvenugopalreddy2@gmail.com
-</a>
-
+                      href="mailto:beereddyvenugopalreddy2@gmail.com"
+                      className="break-all text-slate-600 transition-colors hover:text-emerald-600"
+                    >
+                      beereddyvenugopalreddy2@gmail.com
+                    </a>
                   </div>
                 </div>
 
-                {/* Location */}
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
-                    <MapPin className="w-6 h-6 text-emerald-600" />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-emerald-100">
+                    <MapPin className="h-6 w-6 text-emerald-600" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-slate-900 mb-1">
+                    <h4 className="mb-1 font-semibold text-slate-900">
                       Location
                     </h4>
                     <p className="text-slate-600">
@@ -76,65 +113,71 @@ export default function Contact() {
                 </div>
               </div>
 
-              {/* CTA Box */}
-              <div className="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-8 text-white">
-                <h4 className="text-xl font-bold mb-3">
-                  Let’s Build Something Meaningful
+              <div className="rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-600 p-8 text-white">
+                <h4 className="mb-3 text-xl font-bold">
+                  Let&apos;s Build Something Meaningful
                 </h4>
                 <p className="text-emerald-50">
-                  I’m actively looking for internships and entry-level software
-                  engineering roles. Open to frontend, full-stack, and backend
-                  opportunities.
+                  I&apos;m actively looking for full-time software engineering
+                  roles across frontend, full-stack, and backend development.
                 </p>
               </div>
             </div>
 
-            {/* Form */}
-            <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8">
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <label className="block text-sm font-medium text-slate-900 mb-2">
+                  <label
+                    htmlFor="contact-name"
+                    className="mb-2 block text-sm font-medium text-slate-900"
+                  >
                     Name
                   </label>
                   <input
+                    id="contact-name"
+                    name="name"
                     type="text"
                     value={formData.name}
-                    onChange={(e) =>
-                      setFormData({ ...formData, name: e.target.value })
-                    }
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+                    onChange={handleChange}
+                    className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500"
                     placeholder="Your name"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-900 mb-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="mb-2 block text-sm font-medium text-slate-900"
+                  >
                     Email
                   </label>
                   <input
+                    id="contact-email"
+                    name="email"
                     type="email"
                     value={formData.email}
-                    onChange={(e) =>
-                      setFormData({ ...formData, email: e.target.value })
-                    }
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none"
+                    onChange={handleChange}
+                    className="w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500"
                     placeholder="your@email.com"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-900 mb-2">
+                  <label
+                    htmlFor="contact-message"
+                    className="mb-2 block text-sm font-medium text-slate-900"
+                  >
                     Message
                   </label>
                   <textarea
+                    id="contact-message"
+                    name="message"
                     rows={5}
                     value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 outline-none resize-none"
+                    onChange={handleChange}
+                    className="w-full resize-none rounded-lg border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-emerald-500"
                     placeholder="Tell me about the opportunity..."
                     required
                   />
@@ -142,11 +185,28 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-3 rounded-lg flex items-center justify-center gap-2 transition-all hover:scale-105"
+                  disabled={submitState === "submitting"}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-500 py-3 font-medium text-white transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  <Send className="w-5 h-5" />
-                  Send Message
+                  <Send className="h-5 w-5" />
+                  {submitState === "submitting"
+                    ? "Sending..."
+                    : "Send Message"}
                 </button>
+
+                {statusMessage && (
+                  <p
+                    className={`text-sm ${
+                      submitState === "success"
+                        ? "text-emerald-700"
+                        : "text-red-600"
+                    }`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {statusMessage}
+                  </p>
+                )}
               </form>
             </div>
           </div>

@@ -4,42 +4,31 @@ export default function Experience() {
   const experiences = [
     {
       title: 'Software Development Intern',
-      company: 'Tech Company / Startup',
-      period: 'Summer 2024',
+      company: 'DOME',
+      period: 'Jan 2026 - Jun 2026',
       description: [
-        'Developed full-stack features using React and Node.js for the core product',
-        'Optimized database queries, reducing API response time by over 30%',
-        'Built real-time communication modules using WebSockets',
-        'Collaborated with the team via agile methodologies and Git workflows',
+        'Built five responsive, client-side React and TypeScript micro-apps ("cards") for the Dome platform across Android, iOS, and Web.',
+        'Developed a movie access card with admin configuration, simulated payments, time-limited viewing passes, and support for direct video, Google Drive, and HLS playback.',
+        'Created a persistent Sudoku game with difficulty-based scoring, hints, saved progress, leaderboards, keyboard controls, and host-aware light and dark themes.',
+        'Engineered a knowledge-base chatbot using a Cloudflare Worker, OpenAI vector stores, PDF and Markdown ingestion, streamed answers, and real-time voice input.',
+        'Delivered community-focused Lost & Found and AI Brainstorm cards with shared boards, filtering, voting, sharing, AI-generated plans, and member collaboration.',
+        'Integrated Dome CardFS for shared and private data, SDK-based role and permission controls, and GitHub Actions release workflows for production deployment.',
       ],
-      technologies: ['React', 'Node.js', 'MongoDB', 'Socket.io'],
-    },
-    {
-      title: 'Open Source Contributor',
-      company: 'Various Repositories',
-      period: '2023 - Present',
-      description: [
-        'Contributed code to multiple open-source web and AI tooling projects',
-        'Resolved critical bugs and improved component structure for better reusability',
-        'Wrote comprehensive technical documentation and usage guides',
+      technologies: [
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'Dome SDK',
+        'Dome CardFS',
+        'Cloudflare Workers',
+        'OpenAI',
+        'GitHub Actions',
       ],
-      technologies: ['JavaScript', 'Python', 'Git', 'GitHub'],
-    },
-    {
-      title: 'Technical Lead',
-      company: 'University Coding Club',
-      period: '2022 - Present',
-      description: [
-        'Mentored juniors in Data Structures, Algorithms, and System Design',
-        'Organized coding workshops and hackathons for over 100+ attendees',
-        'Developed the club website and managed technical infrastructure',
-      ],
-      technologies: ['React', 'Tailwind CSS', 'Vercel'],
     },
   ];
 
   return (
-    <section id="experience" className="py-24 bg-slate-50">
+    <section id="experience" className="scroll-mt-16 py-24 bg-slate-50">
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-16">

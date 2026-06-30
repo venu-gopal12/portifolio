@@ -1,35 +1,32 @@
-import { Code2,
-  Activity,
-  Gauge,
-  Users2, } from "lucide-react";
+import { Activity, Code2, Gauge, Users2 } from "lucide-react";
 
 export default function About() {
   const highlights = [
-  {
-    icon: Code2, // Best fit for clean code & architecture
-    title: "Clean & Scalable Code",
-    description:
-      "Component-driven architecture with strong emphasis on readability, reusability, and long-term maintainability.",
-  },
-  {
-    icon: Activity, // Represents live / real-time systems
-    title: "Real-Time Systems",
-    description:
-      "Practical experience building real-time features using WebSockets, efficient state synchronization, and low-latency communication.",
-  },
-  {
-    icon: Gauge, // Clearly conveys performance & speed
-    title: "Performance Optimization",
-    description:
-      "Improved React rendering efficiency, optimized API response times, and enhanced real-time user interactions.",
-  },
-  {
-    icon: Users2, // Better collaboration/teamwork symbolism
-    title: "Team Collaboration",
-    description:
-      "Experienced in Git-based workflows, peer code reviews, and agile development environments.",
-  },
-];
+    {
+      icon: Code2,
+      title: "Clean & Scalable Code",
+      description:
+        "Component-driven architecture with strong emphasis on readability, reusability, and long-term maintainability.",
+    },
+    {
+      icon: Activity,
+      title: "Real-Time Systems",
+      description:
+        "Practical experience building real-time features using WebSockets, efficient state synchronization, and low-latency communication.",
+    },
+    {
+      icon: Gauge,
+      title: "Performance Optimization",
+      description:
+        "Improved React rendering efficiency, optimized API response times, and enhanced real-time user interactions.",
+    },
+    {
+      icon: Users2,
+      title: "Team Collaboration",
+      description:
+        "Experienced in Git-based workflows, peer code reviews, and agile development environments.",
+    },
+  ];
 
   return (
     <section id="about" className="py-24 bg-slate-50">
@@ -80,7 +77,28 @@ export default function About() {
             </div>
           </div>
 
-         
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {highlights.map((highlight) => {
+              const Icon = highlight.icon;
+
+              return (
+                <article
+                  key={highlight.title}
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
+                >
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100">
+                    <Icon className="h-6 w-6 text-emerald-600" />
+                  </div>
+                  <h3 className="mb-2 text-lg font-bold text-slate-900">
+                    {highlight.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-slate-600">
+                    {highlight.description}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

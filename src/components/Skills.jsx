@@ -69,7 +69,7 @@ export default function Skills() {
 
 
   return (
-    <section id="skills" className="py-24 bg-slate-900 text-white">
+    <section id="skills" className="scroll-mt-16 py-24 bg-slate-900 text-white">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">

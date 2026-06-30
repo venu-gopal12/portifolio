@@ -1,4 +1,4 @@
-import { Github, Linkedin, Mail, Terminal } from "lucide-react";
+import { Download, Github, Linkedin, Mail, Terminal } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -11,7 +11,7 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-4 py-2 mb-6">
             <Terminal className="w-4 h-4 text-emerald-400" />
             <span className="text-sm text-emerald-400">
-              Open to Internships & Entry-Level Roles
+              Open to Full-Time Software Engineering Roles
             </span>
           </div>
 
@@ -41,6 +41,14 @@ export default function Hero() {
               className="bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-3 rounded-lg font-medium transition-all hover:scale-105"
             >
               View Projects
+            </a>
+            <a
+              href="/resume.pdf"
+              download="Venu_Gopal_Reddy_Resume.pdf"
+              className="inline-flex items-center gap-2 bg-white hover:bg-emerald-50 text-slate-900 px-8 py-3 rounded-lg font-medium transition-all hover:scale-105"
+            >
+              <Download className="w-5 h-5" />
+              Download Resume
             </a>
             <a
               href="#contact"
